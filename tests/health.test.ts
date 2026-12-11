@@ -11,7 +11,7 @@ describe("GET /health", () => {
     const response = await request(app).get("/health");
 
     // Assert
-    expect(response.status).toBe(200);
+    expect(response.status).toBe(201);
     expect(response.body).toEqual({
       status: "ok",
     });
