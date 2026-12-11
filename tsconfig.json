@@ -1,9 +1,6 @@
 
 {
   "compilerOptions": {
-    "rootDir": "./src",
-    "outDir": "./dist",
-
     "target": "ES2022",
     "lib": ["ES2022"],
     "module": "NodeNext",
@@ -21,8 +18,9 @@
 
     "sourceMap": true,
     "noEmitOnError": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "noEmit": true
   },
-  "include": ["src/**/*.ts"],
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
