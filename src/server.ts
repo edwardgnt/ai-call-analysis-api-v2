@@ -1,6 +1,8 @@
-const applicationName: string = "AI Call Analysis API V2";
+import { createApp } from "./app.js";
 
-console.log(`${applicationName} initialized.`);
-console.log(
-  `Hello from ${applicationName}! Node.js runtime: ${process.version}`,
-);
+const app = createApp();
+const port = 3000;
+
+app.listen(port, "127.0.0.1", () => {
+  console.log(`API listening at http://127.0.0.1:${port}`);
+});
