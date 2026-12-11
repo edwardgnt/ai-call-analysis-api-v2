@@ -15,12 +15,13 @@ A backend API for analyzing call transcripts and extracting actionable business 
 
 - Node.js
 - TypeScript
-- Fastify
+- Express
 - PostgreSQL
 - Drizzle ORM
 - Zod
 - Docker and Docker Compose
 - Vitest
+- Supertest
 - Swagger/OpenAPI
 - GitHub Actions
 
