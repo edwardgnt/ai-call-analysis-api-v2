@@ -95,3 +95,79 @@ Database files are persisted using a Docker named volume.
 **Warning:** Running `docker compose down -v` removes
 the database volume and its stored data.
 
+
+## Database Integration
+
+The application uses Drizzle ORM with the node-postgres
+driver for type-safe PostgreSQL access.
+
+### Database Architecture
+
+- Zod for environment configuration validation.
+- Native Node.js environment file loading.
+- node-postgres for connection pooling.
+- Drizzle ORM for database access and schema definitions.
+- Drizzle Kit for generating SQL migrations.
+
+### Database Commands
+
+Verify database connectivity:
+
+```bash
+npm run db:check
+```
+
+Generate a named migration after modifying the schema:
+
+```bash
+npm run db:generate -- --name=describe_change
+```
+
+Apply pending migrations:
+
+```bash
+npm run db:migrate
+```
+
+Generated migration files and metadata are tracked in
+version control under the `drizzle/` directory.
+
+### Migration Implementation
+
+Migration generation uses Drizzle Kit.
+
+Migration execution uses the Drizzle ORM programmatic
+migrator through `src/scripts/migrate.ts`.
+
+This approach was selected after Drizzle Kit 0.31.11
+returned exit code 1 without exposing the underlying
+migration error.
+
+The exact cause remains undetermined.
+
+The programmatic approach reuses validated configuration,
+the PostgreSQL connection pool, and the Drizzle client.
+
+Successful migration execution and repeat execution
+without duplicate migrations have been verified.
+
+### Dependency Security
+
+During database integration, npm audit reported four
+moderate findings associated with a transitive esbuild
+dependency introduced by Drizzle Kit.
+
+The production dependency audit reported zero known
+vulnerabilities at the time of review.
+
+The affected esbuild development server is not part of
+the intended application workflow.
+
+A forced audit fix was avoided because it proposed
+a breaking downgrade of Drizzle Kit.
+
+This is a temporary risk acceptance decision.
+The findings should be reassessed during future
+dependency maintenance.
+
+
